@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1d"><meta name="description" content="NEON ALARM cyber timer">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>NEON ALARM</title>
+<style>
+:root{color-scheme:dark;--c:#00e5ff;--p:#9b65ff;--panel:#0c1730;--line:#294268}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#192653,#080d1d 60%);color:#eaf7ff;font:15px system-ui,sans-serif;padding:22px}
+main{max-width:620px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:900;letter-spacing:3px;color:#aaf8ff;font-size:22px}.muted{color:#8ca5c7;font-size:11px;letter-spacing:1.5px}
+.panel{background:#0c1730ef;border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0;box-shadow:0 8px 35px #0005}.timer{text-align:center;padding:28px 18px}.time{font-size:clamp(58px,15vw,88px);font-weight:850;letter-spacing:-5px;color:#b8fbff;text-shadow:0 0 14px #00d9ff,0 0 38px #0077ff;font-variant-numeric:tabular-nums}
+.bar{height:5px;background:#1d2b45;border-radius:9px;overflow:hidden;margin:18px 0}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--p));transition:width .15s}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.btn{border:1px solid #41638e;background:#10213b;color:#e2f8ff;border-radius:9px;padding:12px;font-weight:700;cursor:pointer}.primary{border:0;background:linear-gradient(110deg,#00aebe,#6748d7)}.btn:disabled{opacity:.4}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.preset{background:#0e1b32;border:1px solid #30486d;border-radius:10px;padding:13px;text-align:left;color:white;cursor:pointer}.preset.active{border-color:var(--c);box-shadow:inset 0 0 18px #00dfff22}.preset small{display:block;color:#8ca5c7;margin-top:4px}
+label{display:block;font-size:12px;color:#b8cbe5;margin:12px 0 7px}input[type=range]{width:100%;accent-color:var(--c)}input[type=file],select,input[type=number]{width:100%;background:#101d35;border:1px solid #334c70;color:#eaf7ff;border-radius:8px;padding:10px}output{float:right;color:var(--c)}
+.hidden{display:none!important}.alert{border-color:var(--c);text-align:center;box-shadow:0 0 24px #00dfff35}.alert strong{font-size:24px;color:var(--c)}.note{font-size:11px;line-height:1.6;color:#91a8c8}.footer{text-align:center;margin:18px;color:#7289aa;font-size:10px;letter-spacing:1px}
+</style></head><body><main>
+<header class="top"><div><div class="brand">NΞON / ALARM</div><div class="muted">PERSONAL SOUND SYSTEM</div></div><div id="status" class="muted">● STANDBY</div></header>
+<section class="panel timer"><div class="muted">COUNTDOWN SEQUENCE</div><div id="clock" class="time">10:00</div><div class="bar"><div id="progress"></div></div><div class="muted" id="remaining">10 MINUTES</div>
+<div class="row" style="margin-top:22px"><button class="btn primary" id="start">▶ START</button><button class="btn" id="reset">↺ RESET</button></div><div class="row" style="margin-top:9px"><button class="btn" id="minus">− 1 MIN</button><button class="btn" id="plus">+ 1 MIN</button></div>
+<label for="minutes">직접 시간 설정 (분)</label><div class="row"><input id="minutes" type="number" min="1" max="180" value="10"><button class="btn" id="apply">적용</button></div></section>
+<section class="panel"><h2>01 / SOUND SELECTOR</h2><div class="presets" id="presets">
+<button class="preset active" data-sound="cyber">⚡ CYBER PULSE<small>Futuristic electronic</small></button><button class="preset" data-sound="arcade">◈ ARCADE<small>Retro game alert</small></button>
+<button class="preset" data-sound="pop">✦ CHAOS POP<small>Playful synth alert</small></button><button class="preset" data-sound="space">◎ DEEP SPACE<small>Ambient synth</small></button>
+<button class="preset" data-sound="ping">◆ DIGITAL PING<small>Modern notification</small></button><button class="preset" data-sound="bass">▰ BASS DROP<small>Low electronic tone</small></button></div>
+<button class="btn" id="preview" style="width:100%;margin-top:10px">▷ PREVIEW SOUND</button></section>
+<section class="panel"><h2>02 / SOUND CUSTOMIZER</h2><label>MASTER VOLUME <output id="volout">65%</output></label><input id="volume" type="range" min="0" max="100" value="65">
+<label>REPEAT COUNT <output id="repout">3 TIMES</output></label><input id="repeat" type="range" min="1" max="10" value="3"><label>FADE IN</label><select id="fade"><option value="0">Instant</option><option value="1">1 second</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select>
+<label>UPLOAD YOUR OWN AUDIO (MP3, WAV, OGG)</label><input id="audiofile" type="file" accept="audio/*"><p class="note" id="filename">No custom audio loaded.</p><button class="btn" id="custompreview" disabled>▷ PREVIEW UPLOADED SOUND</button></section>
+<section class="panel alert hidden" id="alarm"><strong>TIME'S UP</strong><p class="note">COUNTDOWN COMPLETED · ALARM ACTIVE</p><button class="btn primary" id="stop" style="width:100%">■ STOP ALARM</button></section>
+<section class="panel"><h2>03 / INSTALL & NOTIFICATIONS</h2><button class="btn primary" id="install" style="width:100%">＋ INSTALL APP</button><button class="btn" id="notify" style="width:100%;margin-top:9px">ENABLE NOTIFICATIONS</button><p class="note" id="installnote">HTTPS로 제공되는 웹사이트에서 설치할 수 있습니다. 브라우저 메뉴의 '홈 화면에 추가'도 이용할 수 있습니다.</p></section>
+<p class="footer">NEON ALARM · CYBER TIMER</p><p class="note">중요: 웹/PWA는 브라우저나 운영체제가 앱을 중단하면 정확한 시각에 소리를 재생한다고 보장할 수 없습니다. 알림은 지원되는 환경에서 보조 수단으로 작동합니다. 기기 기본 알람을 대체하지 않습니다.</p>
+</main><script>
+(()=>{const $=id=>document.getElementById(id);let total=600000,left=total,end=0,active=false,timer=null,ctx=null,gain=null,selected='cyber',custom=null,url=null,ringing=false,ringToken=0;
+const patterns={cyber:[[660,.15],[880,.15],[1100,.23],[880,.15],[1320,.32]],arcade:[[440,.12],[660,.12],[880,.12],[1320,.25],[880,.2]],pop:[[880,.12],[440,.12],[1047,.16],[1568,.3],[784,.15]],space:[[330,.3],[440,.3],[554,.4],[440,.3],[660,.6]],ping:[[880,.12],[1175,.2],[1568,.3]],bass:[[110,.35],[165,.25],[220,.25],[110,.5]]};
+function audio(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Web Audio unavailable');ctx=new A();gain=ctx.createGain();gain.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+function tone(f,t,d,type='sine'){const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(gain);o.start(t);o.stop(t+d+.03)}
+function pattern(){const c=audio(),seq=patterns[selected],t=c.currentTime+.04;seq.forEach((v,i)=>tone(v[0],t+i*.24,v[1],selected==='bass'?'sawtooth':selected==='space'?'sine':'square'));return seq.length*240+500}
+function paint(){let s=Math.ceil(left/1000);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('progress').style.width=(100*(1-left/total))+'%';$('remaining').textContent=Math.ceil(left/60000)+' MINUTES';$('start').textContent=active?'Ⅱ PAUSE':'▶ START';$('status').textContent=ringing?'● ALARM ACTIVE':active?'● COUNTING':'● STANDBY'}
+function stopRing(){ringing=false;ringToken++;if(custom){custom.pause();custom.currentTime=0}if(gain)gain.gain.cancelScheduledValues(ctx.currentTime);$('alarm').classList.add('hidden');paint()}
+async function ring(){ringing=true;const token=++ringToken;$('alarm').classList.remove('hidden');paint();const n=+ $('repeat').value,vol=+$('volume').value/100,fade=+$('fade').value;for(let i=0;i<n&&ringing&&token===ringToken;i++){try{if(custom){custom.volume=vol;custom.currentTime=0;await custom.play();await new Promise(r=>custom.onended=r)}else{const c=audio();gain.gain.cancelScheduledValues(c.currentTime);gain.gain.setValueAtTime(0,c.currentTime);gain.gain.linearRampToValueAtTime(vol,c.currentTime+fade);const ms=pattern();await new Promise(r=>setTimeout(r,ms))}}catch(e){break}}}
+function finish(){active=false;clearInterval(timer);timer=null;left=0;paint();ring()}
+function start(){if(ringing)return;if(active){left=Math.max(0,end-Date.now());active=false;clearInterval(timer);timer=null;paint();return}try{audio()}catch(e){alert('이 브라우저에서는 오디오를 지원하지 않습니다.');return}if(left<=0)left=total;active=true;end=Date.now()+left;timer=setInterval(()=>{left=Math.max(0,end-Date.now());left===0?finish():paint()},100);paint()}
+function reset(){active=false;clearInterval(timer);timer=null;left=total;stopRing();paint()}
+$('start').onclick=start;$('reset').onclick=reset;
+$('minus').onclick=()=>{if(!active&&!ringing){total=Math.max(60000,total-60000);left=total;$('minutes').value=total/60000;paint()}};
+$('plus').onclick=()=>{if(!active&&!ringing){total=Math.min(10800000,total+60000);left=total;$('minutes').value=total/60000;paint()}};
+$('apply').onclick=()=>{if(active||ringing)return;const m=Math.max(1,Math.min(180,Number($('minutes').value)||10));total=m*60000;left=total;$('minutes').value=m;paint()};
+$('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.sound;custom=null;$('presets').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));$('filename').textContent='Built-in sound: '+selected.toUpperCase()});
+$('preview').onclick=()=>{try{pattern()}catch(e){alert(e.message)}};
+$('volume').oninput=()=>{$('volout').textContent=$('volume').value+'%';if(gain)gain.gain.value=+$('volume').value/100};
+$('repeat').oninput=()=>{$('repout').textContent=$('repeat').value+' TIMES'};
+$('audiofile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);custom=new Audio(url);$('filename').textContent='Loaded: '+f.name;$('custompreview').disabled=false};
+$('custompreview').onclick=()=>{if(custom){custom.volume=+$('volume').value/100;custom.currentTime=0;custom.play().catch(()=>alert('오디오 재생을 허용해 주세요.'))}};
+$('stop').onclick=stopRing;
+$('notify').onclick=async()=>{if(!('Notification'in window)){alert('이 브라우저는 알림을 지원하지 않습니다.');return}const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'✓ NOTIFICATIONS ENABLED':'NOTIFICATIONS NOT ENABLED'};
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installnote').textContent='설치할 준비가 되었습니다.'});
+$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{$('installnote').textContent='브라우저 메뉴(⋮)에서 “앱 설치” 또는 “홈 화면에 추가”를 선택해 주세요.'}};
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(active){left=Math.max(0,end-Date.now());if(left===0)finish();else paint()}});paint()})();
+</script></body></html>
