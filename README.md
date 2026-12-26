@@ -1,16 +1,25 @@
-# NEON ALARM PWA
+# NEON ALARM — Studio
 
-## 배포
-- 저장소 루트에 index.html, manifest.json, service-worker.js, icon.svg가 있습니다.
-- GitHub Pages는 Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save로 켭니다.
-- 배포 후 HTTPS 주소로 접속해 설치할 수 있습니다.
+A responsive, installable PWA for a personal countdown timer and customizable sound presets.
 
-## 기능
-- 기본 10분 카운트다운, 일시정지/재개/초기화, 분 단위 조절 및 직접 입력
-- 6개 내장 합성음 프리셋
-- 사용자 오디오 파일 미리듣기
-- 음량, 반복 횟수, 페이드 인 조절
-- 설치 가능한 PWA, 오프라인 캐시, 알림 권한 요청
+## Deploy
+1. Keep `index.html`, `manifest.json`, `service-worker.js`, and `icon.svg` in the repository root.
+2. In GitHub: Settings → Pages → Deploy from a branch → `main` → `/(root)`.
+3. Open the HTTPS Pages URL. Use the browser install prompt or menu to add the app to the home screen.
 
-## 제한
-웹 브라우저의 타이머와 Web Audio는 페이지가 종료되거나 OS가 브라우저를 중단하면 계속 실행된다고 보장할 수 없습니다. 서비스 워커는 임의의 시간 동안 깨어 있거나 알람 소리를 재생하는 백그라운드 프로세스가 아닙니다. 기기 기본 알람을 대체하지 않습니다.
+## Features
+- Hours, minutes, and seconds input; 10-second adjustments; start, pause, resume, and reset.
+- Six generated sound presets, custom audio preview, volume, repeat count, and fade-in.
+- Save, load, and delete local presets.
+- Responsive layout, keyboard focus states, reduced-motion support, accessible notification feedback.
+- PWA manifest, versioned service-worker cache, offline app shell.
+- Timer end-time persistence and remaining-time recalculation when the page becomes active again.
+
+## Important platform limitation
+This is still a browser-based PWA. A service worker is event-driven and cannot run a continuous timer or guarantee arbitrary-time audio playback. If the browser or OS suspends or terminates the page, a sound alarm at the exact deadline is not guaranteed. Notifications are best-effort and require permission. For dependable lock-screen alarms, implement a native Android app using Android's alarm scheduling APIs and a foreground/notification strategy appropriate to current Android versions.
+
+## Audio storage
+User-selected audio is currently held as an in-memory object URL for the active page session; it is not embedded in exported presets or guaranteed to survive a reload. Preset settings are stored locally in browser storage and are not synced between devices.
+
+## Typography
+Uses Google Fonts (Space Grotesk, Manrope, IBM Plex Mono, Pretendard) with system fallbacks. After first load, font availability depends on network/cache.
