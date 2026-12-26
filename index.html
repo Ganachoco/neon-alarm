@@ -81,9 +81,15 @@ $('presets').querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('cli
 $('preview').addEventListener('click',()=>{try{audio();master.gain.value=Number($('volume').value)/100;playPattern()}catch(e){toast(e.message)}});
 $('volume').addEventListener('input',()=>{$('volout').textContent=$('volume').value+'%';if(master)master.gain.value=Number($('volume').value)/100});
 $('repeat').addEventListener('input',()=>{$('repout').textContent=$('repeat').value+' TIMES'});
-$('audiofile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(customUrl)URL.revokeObjectURL(customUrl);customUrl=URL.createObjectURL(f);customAudio=new Audio(customUrl);customAudio.preload='auto';$('filename').textContent='Selected: '+f.name;$('custompreview').disabled=false;$('presets').querySelectorAll('[data-sound]').forEach(x=>x.classList.remove('active'))});
+const AUDIO_DB='neon-alarm-audio-v1';
+function openAudioDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(AUDIO_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function storeAudio(blob,name){const db=await openAudioDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({blob,name},'custom');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function readAudio(){const db=await openAudioDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readonly'),req=tx.objectStore('files').get('custom');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function removeAudio(){const db=await openAudioDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete('custom');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+function attachAudio(blob,name){if(customUrl)URL.revokeObjectURL(customUrl);customUrl=URL.createObjectURL(blob);customAudio=new Audio(customUrl);customAudio.preload='auto';$('filename').textContent='Saved on this device: '+name;$('custompreview').disabled=false;$('presets').querySelectorAll('[data-sound]').forEach(x=>x.classList.remove('active'))}
+$('audiofile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{await storeAudio(file,file.name);attachAudio(file,file.name);toast('음원을 이 기기에 저장했어.')}catch(err){attachAudio(file,file.name);toast('이번 세션에서만 사용할 수 있어. 저장 공간을 확인해 줘.')}});
 $('custompreview').addEventListener('click',()=>{if(customAudio){customAudio.volume=Number($('volume').value)/100;customAudio.currentTime=0;customAudio.play().catch(()=>toast('재생 권한을 확인해 줘.'))}});
-$('clearcustom').addEventListener('click',()=>{if(customAudio){customAudio.pause();customAudio=null}if(customUrl)URL.revokeObjectURL(customUrl);customUrl=null;$('audiofile').value='';$('filename').textContent='MP3, WAV, OGG · 이 기기에서 음원 선택';$('custompreview').disabled=true;toast('사용자 음원을 해제했어.')});
+$('clearcustom').addEventListener('click',async()=>{if(customAudio){customAudio.pause();customAudio=null}if(customUrl)URL.revokeObjectURL(customUrl);customUrl=null;$('audiofile').value='';$('filename').textContent='MP3, WAV, OGG · 이 기기에서 음원 선택';$('custompreview').disabled=true;try{await removeAudio()}catch(e){}toast('사용자 음원을 해제했어.')});
 $('stop').addEventListener('click',stopRing);
 $('notify').addEventListener('click',async()=>{if(!('Notification'in window)){toast('이 브라우저는 알림을 지원하지 않아.');return}const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'✓ NOTIFICATIONS ENABLED':'ENABLE NOTIFICATIONS';toast(p==='granted'?'알림 권한이 활성화됐어.':'알림 권한이 허용되지 않았어.')});
 function getVault(){try{return JSON.parse(localStorage.getItem(VAULT)||'[]')}catch(e){return[]}}
@@ -97,6 +103,8 @@ $('install').addEventListener('click',install);$('installhelp').addEventListener
 if('serviceWorker'in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./service-worker.js').then(reg=>{swReg=reg}).catch(()=>{$('installnote').textContent='오프라인 기능 등록에 실패했어. 새로고침 후 다시 확인해 줘.'})}
 document.addEventListener('visibilitychange',()=>{if(active)refresh()});window.addEventListener('pageshow',()=>{if(active)refresh()});
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){total=saved.total||600000;if(saved.active&&saved.endAt>Date.now()){active=true;endAt=saved.endAt;left=endAt-Date.now();tick=setInterval(refresh,250)}else if(saved.active&&saved.endAt<=Date.now()){active=false;left=0;clearPersist();$('timerhint').textContent='이전 타이머의 종료 시각이 지났어. 웹 앱이 종료 중이었다면 소리 재생은 보장되지 않아.'}else left=saved.left??total;writeInputs(left||total)}}catch(e){}
-renderVault();paint();
+renderVault();
+readAudio().then(saved=>{if(saved&&saved.blob)attachAudio(saved.blob,saved.name||'custom audio')}).catch(()=>{});
+paint();
 })();
 </script></body></html>
