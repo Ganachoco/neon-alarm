@@ -158,12 +158,12 @@ window.addEventListener('resize',drawWaveform);
 function playCustomClip(vol){return new Promise((resolve,reject)=>{if(!customAudio){resolve();return}const start=Math.max(0,Number($('clipstart').value)||0),end=Math.max(0,Number($('clipend').value)||0);let done=false;const finish=()=>{if(done)return;done=true;customAudio.pause();customAudio.removeEventListener('timeupdate',check);customAudio.removeEventListener('ended',finish);resolve()};const check=()=>{if(end>start&&customAudio.currentTime>=end)finish()};const playNow=()=>{try{customAudio.currentTime=start;customAudio.volume=vol;customAudio.addEventListener('timeupdate',check);customAudio.addEventListener('ended',finish,{once:true});customAudio.play().catch(err=>{if(!done){done=true;customAudio.removeEventListener('timeupdate',check);reject(err)}})}catch(err){reject(err)}};customAudio.pause();if(customAudio.readyState>=1)playNow();else customAudio.addEventListener('loadedmetadata',playNow,{once:true})})}
 let searchRequest=0,searchPreview=null,activeCategory=null;
 const categoryTerms={
- games:/\\b(game|gaming|videogame|video game|arcade|8[- ]?bit|pixel|level[- ]?up|game[- ]?over|power[- ]?up|coin|quest|boss|console|nintendo|mario|sonic|zelda|minecraft|retro game|jump sound)\\b/i,
- notify:/\\b(notification|alert|message|text tone|beep|ping|system sound|ringtone)\\b/i,
- meme:/\\b(meme|viral|internet|vine|bruh|troll|fail|goofy|sus|among us)\\b/i,
- cartoon:/\\b(cartoon|boing|splat|slapstick|comic|funny|spring|rubber)\\b/i,
- siren:/\\b(siren|emergency|police|fire alarm|ambulance|警報)\\b/i,
- bell:/\\b(bell|chime|ding|dong|gong|doorbell)\\b/i
+ games:/\b(game|gaming|videogame|video game|arcade|8[- ]?bit|pixel|level[- ]?up|game[- ]?over|power[- ]?up|coin|quest|boss|console|nintendo|mario|sonic|zelda|minecraft|retro game|jump sound)\b/i,
+ notify:/\b(notification|alert|message|text tone|beep|ping|system sound|ringtone)\b/i,
+ meme:/\b(meme|viral|internet|vine|bruh|troll|fail|goofy|sus|among us)\b/i,
+ cartoon:/\b(cartoon|boing|splat|slapstick|comic|funny|spring|rubber)\b/i,
+ siren:/\b(siren|emergency|police|fire alarm|ambulance|警報)\b/i,
+ bell:/\b(bell|chime|ding|dong|gong|doorbell)\b/i
 };
 async function searchCommons(query,category=null){
  const requestId=++searchRequest,box=$('soundresults'),status=$('searchstatus');
