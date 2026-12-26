@@ -1,18 +1,16 @@
 {
-  "name": "NEON ALARM",
+  "id": "./",
+  "name": "NEON ALARM — Time, composed.",
   "short_name": "NEON ALARM",
-  "description": "Customizable cyber timer and alarm",
+  "description": "A personal timer and customizable sound studio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080d1d",
-  "theme_color": "#080d1d",
+  "orientation": "portrait",
+  "background_color": "#090e1b",
+  "theme_color": "#0b1020",
+  "categories": ["utilities", "productivity"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
