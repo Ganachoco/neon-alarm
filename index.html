@@ -170,11 +170,23 @@ const categoryTerms={
  bell:/\b(bell|chime|ding|dong|gong|doorbell|church)\b/i
 };
 const categoryFallback={games:'arcade',notify:'notification',meme:'meme',cartoon:'cartoon',siren:'siren',bell:'bell'};
+function searchTerms(query){
+ return String(query||'').toLowerCase().normalize('NFKC').replace(/[^\\p{L}\\p{N}\\s-]/gu,' ').split(/\\s+/).filter(x=>x.length>1).slice(0,5);
+}
+function audioRelevance(text,query){
+ const hay=String(text||'').toLowerCase().normalize('NFKC').replace(/[_-]/g,' ');
+ const terms=searchTerms(query);if(!terms.length)return 0;
+ let score=0;terms.forEach(t=>{if(hay.includes(t))score+=t.length>=5?2:1});
+ if(hay.includes(terms.join(' ')))score+=2;
+ return score;
+}
 function cleanCommonsText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim()}
 async function commonsAudioSearch(query,requestId){
+ const terms=searchTerms(query);if(!terms.length)return [];
+ const phrase=terms.map(t=>t.replace(/["\\]/g,'')).join(' ');
  const params=new URLSearchParams({
   action:'query',format:'json',formatversion:'2',origin:'*',
-  generator:'search',gsrnamespace:'6',gsrsearch:query,gsrlimit:'50',
+  generator:'search',gsrnamespace:'6',gsrsearch:'intitle:"'+phrase+'" filetype:audio',gsrlimit:'50',
   prop:'imageinfo',iiprop:'url|mime|mediatype|extmetadata'
  });
  const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
@@ -186,35 +198,38 @@ async function commonsAudioSearch(query,requestId){
  return pages.filter(page=>{
   const info=page.imageinfo?.[0];if(!info?.url)return false;
   const mime=String(info.mime||'').toLowerCase(),media=String(info.mediatype||'').toUpperCase(),title=String(page.title||'').toLowerCase();
-  return media==='AUDIO'||mime.startsWith('audio/')||/\.(ogg|oga|opus|mp3|wav|flac|mid|midi|aiff|au|m4a)$/i.test(title);
+  const supported=/audio\/(mpeg|ogg|opus|wav|x-wav|mp4)/.test(mime)||/\.(ogg|oga|mp3|wav|m4a)$/i.test(title);
+  return supported&&(media==='AUDIO'||mime.startsWith('audio/'));
  }).map(page=>{
   const info=page.imageinfo[0],meta=info.extmetadata||{};
   const description=cleanCommonsText(meta.ImageDescription?.value);
   const plainTitle=String(page.title||'').replace(/^File:/,'').replace(/[_-]/g,' ');
   return {page,info,meta,haystack:plainTitle+' '+description};
- });
+ }).filter(x=>audioRelevance(x.haystack,query)>=2).sort((a,b)=>audioRelevance(b.haystack,query)-audioRelevance(a.haystack,query));
 }
 let sourceMode='all';
 function updatePixabayLink(){const q=$('soundquery').value.trim();$('pixabaysearch').href=q?'https://pixabay.com/sound-effects/search/'+encodeURIComponent(q)+'/':'https://pixabay.com/sound-effects/'}
 $('soundquery').addEventListener('input',updatePixabayLink);
 $('sourcebar').querySelectorAll('[data-source]').forEach(b=>b.addEventListener('click',()=>{sourceMode=b.dataset.source;$('sourcebar').querySelectorAll('.sourcechip').forEach(x=>x.classList.toggle('active',x===b));const q=$('soundquery').value.trim();if(q)searchAllSources(q,activeCategory)}));
 async function archiveAudioSearch(query,requestId){
- const params=new URLSearchParams({q:'mediatype:audio AND '+query,'fl[]':'identifier,title,creator,licenseurl,mediatype','rows':'8','page':'1','output':'json'});
+ const terms=searchTerms(query);if(!terms.length)return [];
+ const titleQuery=terms.map(t=>'"'+t.replace(/["\\]/g,'')+'"').join(' AND ');
+ const params=new URLSearchParams({q:'mediatype:audio AND title:('+titleQuery+')','fl[]':'identifier,title,creator,licenseurl,mediatype','rows':'20','page':'1','output':'json','sort[]':'downloads desc'});
  const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString());
  if(!response.ok)throw new Error('Internet Archive HTTP '+response.status);
  const data=await response.json();if(requestId!==searchRequest)return [];
  const docs=data.response?.docs||[];
- const settled=await Promise.allSettled(docs.filter(x=>x.identifier).map(async item=>{
+ const settled=await Promise.allSettled(docs.filter(x=>x.identifier&&audioRelevance(x.title,query)>=2).map(async item=>{
   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.identifier));if(!r.ok)throw new Error('metadata '+r.status);
   const meta=await r.json();if(meta.metadata?.mediatype!=='audio')return null;
-  const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|oga|opus|wav|flac|m4a|aiff)$/i.test(f.name||''));
+  const files=(meta.files||[]).filter(f=>/\.(mp3|m4a|ogg|oga|wav)$/i.test(f.name||'')&&!/\.(xml|json|torrent)$/i.test(f.name||''));
   if(!files.length)return null;
-  files.sort((a,b)=>{const rank=f=>/\.mp3$/i.test(f.name)?0:/\.(ogg|oga|opus)$/i.test(f.name)?1:/\.wav$/i.test(f.name)?2:3;return rank(a)-rank(b)});
+  files.sort((a,b)=>{const rank=f=>/\.mp3$/i.test(f.name)?0:/\.m4a$/i.test(f.name)?1:/\.(ogg|oga)$/i.test(f.name)?2:3;return rank(a)-rank(b)});
   const file=files[0],url='https://archive.org/download/'+encodeURIComponent(item.identifier)+'/'+encodeURIComponent(file.name);
   return {source:'archive',name:item.title||meta.metadata.title||item.identifier,artist:item.creator||meta.metadata.creator||'Creator not listed',license:item.licenseurl||meta.metadata.licenseurl||'Check item rights',url,page:'https://archive.org/details/'+encodeURIComponent(item.identifier),duration:0};
  }));
  if(requestId!==searchRequest)return [];
- return settled.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value);
+ return settled.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value).sort((a,b)=>audioRelevance(b.name,query)-audioRelevance(a.name,query));
 }
 async function commonsAudioResults(query,requestId){
  const out=[];for(const type of ['audio','multimedia']){
@@ -228,7 +243,7 @@ function renderSoundResults(items){
  items.slice(0,36).forEach(item=>{
   const row=document.createElement('div');row.className='soundresult';const details=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small'),actions=document.createElement('div'),preview=document.createElement('button'),use=document.createElement('button');
   title.textContent=item.name;sub.textContent=item.source.toUpperCase()+' · '+item.artist+' · '+item.license;details.append(title,sub);actions.className='actions';preview.textContent='▶';preview.title='미리 듣기';use.textContent='알람음 선택';use.className='use';
-  preview.addEventListener('click',()=>{if(searchPreview){searchPreview.pause();searchPreview=null}searchPreview=new Audio(item.url);searchPreview.volume=Number($('volume').value)/100;searchPreview.addEventListener('error',()=>toast('이 음원은 브라우저에서 미리 듣기를 지원하지 않아.'),{once:true});searchPreview.play().catch(()=>toast('미리 듣기를 시작하지 못했어.'))});
+  preview.addEventListener('click',()=>{if(searchPreview){searchPreview.pause();searchPreview=null}searchPreview=new Audio();searchPreview.preload='auto';searchPreview.src=item.url;searchPreview.volume=Number($('volume').value)/100;searchPreview.addEventListener('error',()=>toast('재생할 수 없는 파일이야. 원본 페이지에서 파일 형식과 재생 여부를 확인해 줘.'),{once:true});searchPreview.play().catch(()=>toast('이 음원은 현재 브라우저에서 재생할 수 없어. 다른 결과를 선택해 줘.'))});
   use.addEventListener('click',()=>{if(searchPreview){searchPreview.pause();searchPreview=null}attachRemoteAudio(item.url,item.name,item.license,item.page);$('selectedmeta').textContent=item.source.toUpperCase()+' · '+item.artist+' · '+item.license;toast('알람음을 선택했어. 파형에서 원하는 구간을 편집해 봐.')});
   actions.append(preview,use);row.append(details,actions);box.append(row);
  });
@@ -240,7 +255,7 @@ async function searchAllSources(query,category=null){
  if(sourceMode==='all'||sourceMode==='commons')tasks.push({name:'WIKIMEDIA COMMONS',run:()=>commonsAudioResults(query,requestId)});
  const settled=await Promise.allSettled(tasks.map(x=>x.run()));if(requestId!==searchRequest)return;
  let results=[],messages=[];settled.forEach((r,i)=>{if(r.status==='fulfilled'){results.push(...r.value);messages.push(tasks[i].name+': '+r.value.length)}else messages.push(tasks[i].name+': ERROR')});
- if(category&&categoryTerms[category]){const matched=results.filter(x=>categoryTerms[category].test(x.name+' '+x.artist));if(matched.length)results=matched}
+ if(category&&categoryTerms[category])results=results.filter(x=>categoryTerms[category].test(x.name+' '+x.artist));
  const visible=sourceMode==='all'?results:results.filter(x=>x.source===sourceMode);renderSoundResults(visible);
  status.textContent=visible.length+' RESULTS · '+messages.join(' / ');
  updatePixabayLink();
