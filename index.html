@@ -34,24 +34,143 @@
 .sociallinks{display:flex;gap:8px;flex-wrap:wrap}
 .sociallinks .btn{font-size:10px;padding:9px 11px}
 .socialdiscovery .searchhint{margin:10px 0 0}
+
+/* CLEAN STUDIO UI — v11 */
+:root{
+ --bg:#101214;--surface:#191c1f;--surface2:#202428;--line:#30363b;--line2:#41494f;
+ --text:#f1f3f2;--muted:#a1aaa9;--dim:#747e7d;--cyan:#b8e2d0;--violet:#c4c0e5;
+ --mint:#b8e2d0;--danger:#ff9b9b;--radius:16px;
+ --mono:'IBM Plex Mono',ui-monospace,monospace;--display:'Manrope',Pretendard,sans-serif;
+ --body:Pretendard,'Manrope',system-ui,sans-serif;
+}
+html,body{background:var(--bg)}
+body{padding:24px 20px 52px;background:#101214;color:var(--text);font-size:14px;line-height:1.6}
+.shell{max-width:1080px}
+.topbar{padding:3px 0 18px;border-bottom:1px solid #ffffff18}
+.brandmark{width:36px;height:36px;border:1px solid #58635f;border-radius:10px;color:var(--cyan);box-shadow:none;background:#1b2421}
+.brand{font-size:16px;letter-spacing:-.4px}.brand span{color:var(--cyan)}
+.tagline{font:10px var(--body);letter-spacing:.02em;color:var(--muted)}
+.status{font:10px var(--body);letter-spacing:.04em}.iconbtn,.quietbtn{background:#1b2022;border-color:var(--line);border-radius:9px}
+.intro{padding:34px 0 22px;align-items:center}
+.kicker{font:600 10px var(--body);letter-spacing:.14em;color:var(--cyan)}
+.intro h1{font:700 clamp(30px,4.8vw,46px)/1.18 var(--display);letter-spacing:-1.8px;margin:10px 0}
+.intro p{font-size:14px;color:#aab2b0}
+.edition{font:10px var(--body);letter-spacing:.08em;color:var(--dim);line-height:1.8}
+.layout{gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 26px #00000018}
+.discovery{background:#191e1e;border-color:#36413e;box-shadow:0 8px 26px #0002;padding:22px}
+.panelhead{margin-bottom:16px}
+.sectionname{font:650 12px var(--body);letter-spacing:.015em;color:#e3e9e5}
+.micro{font:10px var(--body);letter-spacing:.03em;color:var(--dim)}
+.searchbar{gap:8px}
+.discovery .searchbar input{font-size:14px;padding:13px 14px}
+input[type=text],input[type=search],input[type=number],input[type=file],.select,select{
+ background:#111516;border:1px solid #343d3a;color:var(--text);border-radius:10px;
+}
+input::placeholder{color:#737e7a}
+.btn{border:1px solid #3a4440;background:#252c29;color:#e8eeea;border-radius:10px;
+ min-height:42px;padding:10px 14px;font-size:12px;font-weight:650;box-shadow:none}
+.btn:hover,.iconbtn:hover,.quietbtn:hover{background:#303a35;border-color:#596760}
+.btn.primary{background:#c3e2d3;color:#15201a;border:1px solid #c3e2d3;box-shadow:none}
+.btn.primary:hover{background:#d2eee0}
+.btn.secondary{background:#202725;border-color:#3b4641}
+.socialdiscovery{background:#151a19;border:1px solid #303a35;border-radius:12px;padding:14px}
+.socialhead{font-size:11px;letter-spacing:.02em;margin-bottom:11px}
+.socialhead span{font-size:10px;letter-spacing:.04em}
+.sociallinks{gap:7px}
+.sociallinks .btn{font-size:10px;min-height:36px}
+.searchhint{font-size:11px;line-height:1.65;color:#9aa5a0}
+.sourcebar{gap:7px;margin:12px 0 8px}
+.sourcechip,.soundcat{background:#202725;border:1px solid #39433e;color:#b9c4bd;border-radius:9px;padding:7px 11px;font:11px var(--body)}
+.sourcechip.active,.soundcat.active{background:#263b31;border-color:#759b86;color:#d2efdf}
+.soundcats{gap:7px;margin:12px 0}
+.searchstatus{font:11px var(--body);color:#a9b3ad;letter-spacing:0}
+.soundresult{background:#141918;border-color:#303b35;border-radius:11px;padding:12px}
+.soundresult strong{font-size:12px;font-weight:650;color:#edf2ef}
+.soundresult small{font-size:10px;color:#a0aaa4}
+.soundresult .actions button{background:#222b27;border-color:#3b4841;border-radius:8px;font-size:10px}
+.soundresult .actions button.use{border-color:#789e89;color:#c8ead7}
+.resultempty{background:#141918;border-color:#35403a;color:#a9b3ad;border-radius:10px;padding:18px}
+.selectedsound{background:#18231e;border-color:#3e5949;border-radius:11px}
+.selectedsound strong{font-size:12px}.selectedsound small{font-size:10px}
+.selectedsound .state{font:600 10px var(--body);letter-spacing:.05em}
+.clipbox{background:#141918;border-color:#303b35;border-radius:12px}
+.clipboxhead strong{font:650 11px var(--body);letter-spacing:.02em;color:#e0e9e3}
+.clipboxhead small{font-size:10px;color:#9aa49e}
+.wavewrap{background:#101514;border-color:#303b35}
+.wavelegend{font:10px var(--body)}
+.clipfield label,.timefield label{font:600 10px var(--body);letter-spacing:.04em;color:#9da8a1}
+.clipfield input{background:#111615;border-color:#35413a;border-radius:9px}
+.timerpanel{min-height:0}
+.clockwrap{padding:28px 0 18px}
+.clocklabel{font:600 10px var(--body);letter-spacing:.12em;color:#9da8a1}
+.clock{color:#eaf5ee;text-shadow:none;font-weight:500;letter-spacing:-4px}
+.clock .seconds{color:var(--cyan)}
+.progress{height:4px;background:#303a35}.progress>div{background:var(--cyan)}
+.timecaption{font:10px var(--body);letter-spacing:.02em;color:#8f9a93}
+.controls{gap:8px}.controls .btn{min-height:46px}
+.timeeditor{border-top:1px solid #ffffff16}
+.timefield{background:#141918;border-color:#35413a;border-radius:10px}
+.timefield input{font:600 21px var(--mono)}
+.quicktime{background:#1d2521;border-color:#35413a;color:#c1ccc4;border-radius:8px;font:11px var(--body);padding:9px 3px}
+.quicktime:hover,.quicktime.active{background:#263b31;border-color:#789c87;color:#d6f0df}
+.helper{font-size:11px;color:#98a39c}
+.side{gap:16px}
+.settinghead{font-size:12px;color:#c4cec7}
+.settinghead output{font:600 11px var(--body);color:var(--cyan)}
+.setting>label{font-size:12px;color:#c4cec7}
+input[type=range]{accent-color:#b8e2d0}
+.filebox{background:#141918;border-color:#46534b;border-radius:11px}
+.filebox input{max-width:100%}
+.notice{background:#151b18;border-color:#34413a;border-radius:11px}
+.notice strong{font-size:12px}.notice p{font-size:11px;line-height:1.7}
+.alarm{background:#1b2a22;border-color:#668a72}
+.alarm strong{color:#c8ecd6}
+.footer{border-top:1px solid #ffffff12;margin-top:10px;font:10px var(--body);letter-spacing:.04em;color:#77817b}
+.toast{background:#d9eee2;color:#17231c;border-radius:10px;font-size:12px}
+@media(max-width:760px){
+ body{padding:14px 12px 32px}
+ .intro{padding:25px 1px 18px}
+ .intro h1{font-size:clamp(29px,8vw,38px)}
+ .panel,.discovery{padding:16px}
+ .discovery .searchbar{display:grid;grid-template-columns:1fr auto}
+ .discovery .searchbar input{grid-column:1/-1}
+ .discovery .searchbar .btn{min-width:0}
+ .sociallinks{display:grid;grid-template-columns:1fr}
+ .sociallinks .btn{text-align:left}
+ .clock{font-size:clamp(48px,13vw,68px)}
+}
+@media(max-width:480px){
+ .topright{gap:6px}.status{font-size:9px}
+ .iconbtn{padding:8px 9px;font-size:10px}
+ .intro h1{letter-spacing:-1.1px}
+ .discovery .searchbar{grid-template-columns:1fr}
+ .discovery .searchbar input{grid-column:auto}
+ .discovery .searchbar .btn{width:100%}
+ .soundresult{grid-template-columns:minmax(0,1fr) auto}
+ .soundresult .actions button{padding:7px}
+ .controls{flex-wrap:wrap}.controls .btn{flex:1}
+ .footer{font-size:9px}
+}
+
 </style>
 </head>
 <body><main class="shell">
-<header class="topbar"><div class="brandline"><div class="brandmark">N/</div><div><div class="brand">NEON <span>ALARM</span></div><div class="tagline">TIME, COMPOSED.</div></div></div><div class="topright"><div class="status"><i class="dot" id="dot"></i><span id="status">STANDBY</span></div><button class="iconbtn" id="install" type="button">＋ INSTALL</button></div></header>
-<section class="intro"><div><div class="kicker">YOUR SOUND. YOUR ALARM.</div><h1>Find your sound.<br>Wake your way.</h1><p>원하는 사운드를 찾아 짧게 편집하고, 나만의 알람으로 설정해.</p></div><div class="edition">DESIGNED FOR FOCUS<br>ISSUE 03 / 2026</div></section>
+<header class="topbar"><div class="brandline"><div class="brandmark">N/</div><div><div class="brand">NEON <span>ALARM</span></div><div class="tagline">나만의 소리로 시작하는 하루</div></div></div><div class="topright"><div class="status"><i class="dot" id="dot"></i><span id="status">대기 중</span></div><button class="iconbtn" id="install" type="button">＋ INSTALL</button></div></header>
+<section class="intro"><div><div class="kicker">PERSONAL ALARM STUDIO</div><h1>원하는 소리로<br>하루를 시작해</h1><p>원하는 사운드를 찾아 짧게 편집하고, 나만의 알람으로 설정해.</p></div><div class="edition">PERSONAL SOUND · TIMER</div></section>
 <section class="panel discovery wide">
- <div class="panelhead"><span class="sectionname">01 — FIND YOUR ALARM SOUND</span><span class="micro">SEARCH · PREVIEW · SET</span></div>
- <div class="searchbar"><input id="soundquery" type="search" maxlength="80" placeholder="효과음, 게임 사운드, 벨, 알림음 검색"><button class="btn primary" id="soundsearch" type="button">SEARCH ALL</button><a class="btn secondary" id="pixabaysearch" href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener noreferrer">PIXABAY ↗</a></div>
+ <div class="panelhead"><span class="sectionname">01　알람 사운드 찾기</span><span class="micro">검색 · 미리 듣기 · 선택</span></div>
+ <div class="searchbar"><input id="soundquery" type="search" maxlength="80" placeholder="효과음, 게임 사운드, 벨, 알림음 검색"><button class="btn primary" id="soundsearch" type="button">검색하기</button><a class="btn secondary" id="pixabaysearch" href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener noreferrer">Pixabay 검색 ↗</a></div>
  <div class="socialdiscovery">
-  <div class="socialhead"><strong>WHAT'S TRENDING</strong><span>YOUTUBE · TIKTOK</span></div>
+  <div class="socialhead"><strong>인기 사운드</strong><span>유튜브 · 틱톡</span></div>
   <div class="sociallinks">
-   <a class="btn secondary" href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en" target="_blank" rel="noopener noreferrer">TIKTOK TRENDING SOUNDS ↗</a>
-   <a class="btn secondary" href="https://charts.youtube.com/" target="_blank" rel="noopener noreferrer">YOUTUBE MUSIC & SHORTS CHARTS ↗</a>
-   <a class="btn secondary" href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener noreferrer">YOUTUBE AUDIO LIBRARY ↗</a>
+   <a class="btn secondary" href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en" target="_blank" rel="noopener noreferrer">TikTok 인기 사운드 ↗</a>
+   <a class="btn secondary" href="https://charts.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube 차트 ↗</a>
+   <a class="btn secondary" href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener noreferrer">YouTube 오디오 라이브러리 ↗</a>
   </div>
   <p class="searchhint">인기 사운드와 차트를 공식 페이지에서 확인할 수 있어. 플랫폼 음원을 앱으로 자동 추출하지는 않으며, 이용 허가가 확인된 파일이나 직접 만든 음원만 업로드해 사용해.</p>
  </div>
- <div class="sourcebar" id="sourcebar" aria-label="검색 소스"><button class="sourcechip active" data-source="all" type="button">ALL SOURCES</button><button class="sourcechip" data-source="archive" type="button">INTERNET ARCHIVE</button><button class="sourcechip" data-source="commons" type="button">WIKIMEDIA</button></div>
+ <div class="sourcebar" id="sourcebar" aria-label="검색 소스"><button class="sourcechip active" data-source="all" type="button">전체 소스</button><button class="sourcechip" data-source="archive" type="button">Internet Archive</button><button class="sourcechip" data-source="commons" type="button">Wikimedia</button></div>
 
  <div class="soundcats" id="soundcats">
   <button class="soundcat active" data-category="notify" data-query="notification" type="button">알림음</button>
@@ -65,31 +184,31 @@
  <div class="searchstatus" id="searchstatus" aria-live="polite">검색어를 입력하거나 카테고리를 선택해.</div>
  <div class="soundresults" id="soundresults"><div class="resultempty">아직 선택된 사운드가 없어. 먼저 원하는 효과음이나 짧은 사운드를 검색해 봐.</div></div>
  <div class="selectedsound"><div><strong id="selectedname">선택된 알람음 없음</strong><small id="selectedmeta">검색 결과에서 알람음 선택을 누르면 여기에 표시돼.</small></div><span class="state" id="selectedstate">NOT SET</span></div>
- <div class="clipbox"><div class="clipboxhead"><strong>02 — CLIP EDITOR</strong><small>파형을 드래그해 구간 선택</small></div><div class="wavewrap"><canvas id="waveform" class="waveform" aria-label="음원 파형. 시작점과 끝점을 드래그해 편집할 수 있어." role="img"></canvas><div class="wavelegend"><span id="wavehint">음원을 선택하면 파형이 여기에 표시돼.</span><span id="waveduration">--:--</span></div></div><div class="clipgrid">
-  <div class="clipfield"><label for="clipstart">START · SEC</label><input id="clipstart" type="number" min="0" step="0.1" value="0"></div>
-  <div class="clipfield"><label for="clipend">END · SEC (0 = FULL)</label><input id="clipend" type="number" min="0" step="0.1" value="0"></div>
+ <div class="clipbox"><div class="clipboxhead"><strong>02　구간 편집</strong><small>파형을 드래그해 구간 선택</small></div><div class="wavewrap"><canvas id="waveform" class="waveform" aria-label="음원 파형. 시작점과 끝점을 드래그해 편집할 수 있어." role="img"></canvas><div class="wavelegend"><span id="wavehint">음원을 선택하면 파형이 여기에 표시돼.</span><span id="waveduration">--:--</span></div></div><div class="clipgrid">
+  <div class="clipfield"><label for="clipstart">시작 · 초</label><input id="clipstart" type="number" min="0" step="0.1" value="0"></div>
+  <div class="clipfield"><label for="clipend">끝 · 초 (0 = 전체)</label><input id="clipend" type="number" min="0" step="0.1" value="0"></div>
  </div>
- <div class="twocol" style="margin-top:9px"><button class="btn secondary" id="clippreview" type="button" disabled>▷ PREVIEW CLIP</button><button class="btn secondary" id="clipreset" type="button">RESET RANGE</button></div></div>
+ <div class="twocol" style="margin-top:9px"><button class="btn secondary" id="clippreview" type="button" disabled>구간 미리 듣기</button><button class="btn secondary" id="clipreset" type="button">구간 초기화</button></div></div>
  <div class="soundsource" id="soundsource">출처와 라이선스 정보는 사운드를 선택하면 표시돼.</div>
 </section>
 
 <div class="layout">
-<section class="panel timerpanel"><div class="panelhead"><span class="sectionname">04 — COUNTDOWN</span><span class="micro" id="timerstate">READY WHEN YOU ARE</span></div>
-<div class="clockwrap"><div class="clocklabel">TIME REMAINING</div><div class="clock" id="clock">00:00:<span class="seconds">00</span></div><div class="progress"><div id="progress"></div></div><div class="timecaption"><span>START</span><span id="remaining">READY</span><span>FINISH</span></div></div>
-<div class="controls"><button class="btn primary" id="start" type="button">▶ &nbsp; START TIMER</button><button class="btn secondary" id="reset" type="button">↺ RESET</button><button class="btn secondary" id="addminute" type="button">＋1 MIN</button></div>
-<div class="timeeditor"><div class="panelhead"><span class="sectionname">SET DURATION</span><span class="micro">HH : MM : SS</span></div><div class="timefields"><div class="timefield"><label for="hours">HOURS</label><input id="hours" type="number" min="0" max="99" value="0" inputmode="numeric"></div><div class="timefield"><label for="minutes">MINUTES</label><input id="minutes" type="number" min="0" max="59" value="0" inputmode="numeric"></div><div class="timefield"><label for="seconds">SECONDS</label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></div></div><div class="quicktimes" aria-label="빠른 시간 설정"><button class="quicktime" data-seconds="60" type="button">1분</button><button class="quicktime" data-seconds="300" type="button">5분</button><button class="quicktime" data-seconds="600" type="button">10분</button><button class="quicktime" data-seconds="900" type="button">15분</button><button class="quicktime" data-seconds="1800" type="button">30분</button><button class="quicktime" data-seconds="3600" type="button">1시간</button></div><div class="timeactions"><button class="btn secondary" id="minus" type="button">− 10 SEC</button><button class="btn secondary" id="plus" type="button">＋ 10 SEC</button><button class="btn secondary" id="apply" type="button">APPLY TIME</button></div><p class="helper" id="timerhint">시간을 설정하고 타이머를 시작해.</p></div>
+<section class="panel timerpanel"><div class="panelhead"><span class="sectionname">03　타이머</span><span class="micro" id="timerstate">시작 대기</span></div>
+<div class="clockwrap"><div class="clocklabel">남은 시간</div><div class="clock" id="clock">00:00:<span class="seconds">00</span></div><div class="progress"><div id="progress"></div></div><div class="timecaption"><span>시작</span><span id="remaining">READY</span><span>종료</span></div></div>
+<div class="controls"><button class="btn primary" id="start" type="button">▶ &nbsp; 시작 TIMER</button><button class="btn secondary" id="reset" type="button">↺ 초기화</button><button class="btn secondary" id="addminute" type="button">＋1분</button></div>
+<div class="timeeditor"><div class="panelhead"><span class="sectionname">시간 설정</span><span class="micro">시 : 분 : 초</span></div><div class="timefields"><div class="timefield"><label for="hours">시</label><input id="hours" type="number" min="0" max="99" value="0" inputmode="numeric"></div><div class="timefield"><label for="minutes">분</label><input id="minutes" type="number" min="0" max="59" value="0" inputmode="numeric"></div><div class="timefield"><label for="seconds">초</label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></div></div><div class="quicktimes" aria-label="빠른 시간 설정"><button class="quicktime" data-seconds="60" type="button">1분</button><button class="quicktime" data-seconds="300" type="button">5분</button><button class="quicktime" data-seconds="600" type="button">10분</button><button class="quicktime" data-seconds="900" type="button">15분</button><button class="quicktime" data-seconds="1800" type="button">30분</button><button class="quicktime" data-seconds="3600" type="button">1시간</button></div><div class="timeactions"><button class="btn secondary" id="minus" type="button">− 10초</button><button class="btn secondary" id="plus" type="button">＋ 10초</button><button class="btn secondary" id="apply" type="button">시간 적용</button></div><p class="helper" id="timerhint">시간을 설정하고 타이머를 시작해.</p></div>
 </section>
 <aside class="side">
-<section class="panel"><div class="panelhead"><span class="sectionname">03 — PLAYBACK SETTINGS</span><span class="micro">OUTPUT</span></div>
-<div class="setting"><div class="settinghead"><label for="volume">MASTER VOLUME</label><output id="volout">65%</output></div><input id="volume" type="range" min="0" max="100" value="65"></div>
-<div class="setting"><div class="settinghead"><label for="repeat">REPEAT COUNT</label><output id="repout">3 TIMES</output></div><input id="repeat" type="range" min="1" max="10" value="3"></div>
-<div class="setting"><label for="fade">FADE IN</label><select class="select" id="fade"><option value="0">Instant</option><option value="1">1 second</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select></div>
-<div class="setting"><label for="audiofile">YOUR OWN SOUND</label><div class="filebox"><input id="audiofile" type="file" accept="audio/*"><p class="filemeta" id="filename">MP3, WAV, OGG · 이 기기에서 음원 선택</p><div class="twocol" style="margin-top:9px"><button class="btn secondary" id="custompreview" type="button" disabled>▷ PREVIEW</button><button class="btn secondary" id="clearcustom" type="button">CLEAR FILE</button></div></div></div></section>
-<section class="panel wide"><div class="panelhead"><span class="sectionname">05 — SAVED TIMER PRESETS</span><span class="micro">LOCAL LIBRARY</span></div><div class="twocol"><input id="presetname" type="text" maxlength="24" placeholder="Name this preset"><button class="btn primary" id="savepreset" type="button">＋ SAVE PRESET</button></div><div class="vaultrow"><select class="select" id="savedpresets"><option value="">No saved presets</option></select><button class="btn secondary" id="loadpreset" type="button">LOAD</button><button class="btn secondary" id="deletepreset" type="button">DELETE</button></div><p class="helper">설정은 이 브라우저의 저장 공간에 보관돼. 업로드 음원 원본은 프리셋에 포함되지 않아.</p></section>
-<section class="panel wide"><div class="panelhead"><span class="sectionname">05 — DEVICE & BACKGROUND</span><span class="micro">PWA READY</span></div><div class="twocol"><button class="btn secondary" id="notify" type="button">ENABLE NOTIFICATIONS</button><button class="btn secondary" id="installhelp" type="button">INSTALL GUIDE</button></div><p class="helper" id="installnote">홈 화면 설치와 오프라인 캐시를 지원해.</p><div class="notice" style="margin-top:12px"><strong>BACKGROUND BEHAVIOUR</strong><p>타이머는 실제 종료 시각을 기준으로 복원돼. 탭이 살아 있으면 백그라운드 복귀 후 시간을 보정하고 알림을 요청할 수 있어. 단, 브라우저나 운영체제가 페이지를 종료·중단하면 웹 앱은 정확한 시각의 소리 재생을 보장하지 않아. 안정적인 잠금 화면 알람은 Android 네이티브 구현이 필요해.</p></div></section>
+<section class="panel"><div class="panelhead"><span class="sectionname">04　재생 설정</span><span class="micro">출력</span></div>
+<div class="setting"><div class="settinghead"><label for="volume">음량</label><output id="volout">65%</output></div><input id="volume" type="range" min="0" max="100" value="65"></div>
+<div class="setting"><div class="settinghead"><label for="repeat">반복 횟수</label><output id="repout">3 회</output></div><input id="repeat" type="range" min="1" max="10" value="3"></div>
+<div class="setting"><label for="fade">점점 크게</label><select class="select" id="fade"><option value="0">즉시</option><option value="1">1초</option><option value="3" selected>3초</option><option value="5">5초</option></select></div>
+<div class="setting"><label for="audiofile">내 음원 사용</label><div class="filebox"><input id="audiofile" type="file" accept="audio/*"><p class="filemeta" id="filename">MP3, WAV, OGG · 이 기기에서 음원 선택</p><div class="twocol" style="margin-top:9px"><button class="btn secondary" id="custompreview" type="button" disabled>미리 듣기</button><button class="btn secondary" id="clearcustom" type="button">음원 해제</button></div></div></div></section>
+<section class="panel wide"><div class="panelhead"><span class="sectionname">05　저장한 설정</span><span class="micro">기기 저장</span></div><div class="twocol"><input id="presetname" type="text" maxlength="24" placeholder="설정 이름"><button class="btn primary" id="savepreset" type="button">＋ 저장</button></div><div class="vaultrow"><select class="select" id="savedpresets"><option value="">저장된 설정 없음</option></select><button class="btn secondary" id="loadpreset" type="button">불러오기</button><button class="btn secondary" id="deletepreset" type="button">삭제</button></div><p class="helper">설정은 이 브라우저의 저장 공간에 보관돼. 업로드 음원 원본은 프리셋에 포함되지 않아.</p></section>
+<section class="panel wide"><div class="panelhead"><span class="sectionname">06　앱 및 백그라운드</span><span class="micro">설치 지원</span></div><div class="twocol"><button class="btn secondary" id="notify" type="button">알림 허용</button><button class="btn secondary" id="installhelp" type="button">설치 안내</button></div><p class="helper" id="installnote">홈 화면 설치와 오프라인 캐시를 지원해.</p><div class="notice" style="margin-top:12px"><strong>백그라운드 동작 안내</strong><p>타이머는 실제 종료 시각을 기준으로 복원돼. 탭이 살아 있으면 백그라운드 복귀 후 시간을 보정하고 알림을 요청할 수 있어. 단, 브라우저나 운영체제가 페이지를 종료·중단하면 웹 앱은 정확한 시각의 소리 재생을 보장하지 않아. 안정적인 잠금 화면 알람은 Android 네이티브 구현이 필요해.</p></div></section>
 </aside></div>
-<section class="panel alarm hidden" id="alarm" style="margin-top:15px"><strong>Time is up.</strong><p>Your countdown has completed.</p><div class="twocol"><button class="btn secondary" id="snooze" type="button">↻ SNOOZE 5 MIN</button><button class="btn primary" id="stop" type="button">■ STOP ALARM</button></div></section>
-<footer class="footer"><span>NEON ALARM / STUDIO</span><span>TIME, COMPOSED. &nbsp;·&nbsp; 2026</span></footer></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="panel alarm hidden" id="alarm" style="margin-top:15px"><strong>설정한 시간이 끝났어.</strong><p>타이머가 완료됐어.</p><div class="twocol"><button class="btn secondary" id="snooze" type="button">↻ 5분 뒤 다시 알림</button><button class="btn primary" id="stop" type="button">■ 알람 끄기</button></div></section>
+<footer class="footer"><span>NEON ALARM · SOUND STUDIO</span><span>나만의 소리로 시작하는 하루 &nbsp;·&nbsp; 2026</span></footer></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),KEY='neon-alarm-v3-state',VAULT='neon-alarm-v3-vault';
@@ -103,10 +222,10 @@ function playPattern(){const c=audio(),seq=patterns[selected],at=c.currentTime+.
 function readInputs(){const h=clamp(parseInt($('hours').value)||0,0,99),m=clamp(parseInt($('minutes').value)||0,0,59),s=clamp(parseInt($('seconds').value)||0,0,59);$('hours').value=h;$('minutes').value=m;$('seconds').value=s;return(h*3600+m*60+s)*1000}
 function writeInputs(ms){let s=Math.ceil(ms/1000);$('hours').value=Math.floor(s/3600);$('minutes').value=Math.floor(s%3600/60);$('seconds').value=s%60}
 function format(ms){const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0'))}
-function paint(){const shown=active?Math.max(0,endAt-Date.now()):left,parts=format(shown);$('clock').innerHTML=parts[0]+':'+parts[1]+':<span class="seconds">'+parts[2]+'</span>';$('progress').style.width=(total?clamp(100*(1-shown/total),0,100):0)+'%';$('remaining').textContent=shown<=0?'READY':Math.ceil(shown/1000)+' SEC LEFT';$('start').textContent=active?'Ⅱ  PAUSE TIMER':'▶  START TIMER';$('status').textContent=ringing?'ALARM ACTIVE':active?'COUNTING':'STANDBY';$('dot').classList.toggle('live',active||ringing);$('timerstate').textContent=ringing?'ALARM IN PROGRESS':active?'COUNTDOWN RUNNING':'READY WHEN YOU ARE'}
+function paint(){const shown=active?Math.max(0,endAt-Date.now()):left,parts=format(shown);$('clock').innerHTML=parts[0]+':'+parts[1]+':<span class="seconds">'+parts[2]+'</span>';$('progress').style.width=(total?clamp(100*(1-shown/total),0,100):0)+'%';$('remaining').textContent=shown<=0?'READY':Math.ceil(shown/1000)+' SEC LEFT';$('start').textContent=active?'Ⅱ  PAUSE TIMER':'▶  시작 TIMER';$('status').textContent=ringing?'알람 작동 중':active?'작동 중':'대기 중';$('dot').classList.toggle('live',active||ringing);$('timerstate').textContent=ringing?'알람 재생 중':active?'타이머 작동 중':'시작 대기'}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({active,total,left,endAt}))}catch(e){toast('기기 저장 공간을 사용할 수 없어.')}}
 function clearPersist(){try{localStorage.removeItem(KEY)}catch(e){}}
-function notifyFinished(){if(!('Notification'in window)||Notification.permission!=='granted')return;const options={body:'Your countdown has completed.',icon:'./icon.svg',tag:'neon-alarm-finished',renotify:true};if(swReg&&swReg.showNotification)swReg.showNotification('NEON ALARM · TIME IS UP',options).catch(()=>{});else try{new Notification('NEON ALARM · TIME IS UP',options)}catch(e){}}
+function notifyFinished(){if(!('Notification'in window)||Notification.permission!=='granted')return;const options={body:'타이머가 완료됐어.',icon:'./icon.svg',tag:'neon-alarm-finished',renotify:true};if(swReg&&swReg.showNotification)swReg.showNotification('NEON ALARM · 시간 종료',options).catch(()=>{});else try{new Notification('NEON ALARM · 시간 종료',options)}catch(e){}}
 function stopRing(){ringing=false;ringToken++;if(navigator.vibrate)navigator.vibrate(0);if(customAudio){customAudio.pause();customAudio.currentTime=0}if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(Number($('volume').value)/100,ctx.currentTime)}$('alarm').classList.add('hidden');paint()}
 async function ring(){ringing=true;const token=++ringToken;$('alarm').classList.remove('hidden');notifyFinished();if(navigator.vibrate)navigator.vibrate([350,180,350,180,700]);paint();const count=Number($('repeat').value),vol=Number($('volume').value)/100,fade=Number($('fade').value);for(let i=0;i<count&&ringing&&token===ringToken;i++){try{if(customAudio){await playCustomClip(vol)}else{const c=audio();master.gain.cancelScheduledValues(c.currentTime);master.gain.setValueAtTime(0,c.currentTime);master.gain.linearRampToValueAtTime(vol,c.currentTime+fade);await new Promise(resolve=>setTimeout(resolve,playPattern()))}}catch(e){toast('오디오 재생이 차단됐어. 화면에서 다시 재생해 줘.');break}}}
 function finish(){active=false;left=0;clearInterval(tick);tick=null;releaseWakeLock();clearPersist();paint();ring()}
@@ -115,13 +234,13 @@ let wakeLock=null;async function requestWakeLock(){try{if('wakeLock'in navigator
 function start(){if(ringing)return;if(active){refresh();if(!active)return;left=Math.max(0,endAt-Date.now());active=false;clearInterval(tick);tick=null;releaseWakeLock();persist();paint();return}if(left<=0)left=readInputs();if(left<=0){$('timerhint').textContent='1초 이상으로 설정해 줘.';return}try{audio()}catch(e){toast('이 브라우저에서는 오디오를 지원하지 않아.');return}total=left;endAt=Date.now()+left;active=true;persist();requestWakeLock();clearInterval(tick);tick=setInterval(refresh,250);paint();$('timerhint').textContent='타이머 실행 중. 다른 앱으로 전환해도 실제 종료 시각을 기준으로 보정해.'}
 function reset(){active=false;clearInterval(tick);tick=null;left=total;stopRing();clearPersist();writeInputs(total);paint();$('timerhint').textContent='타이머가 초기화됐어.'}
 $('start').addEventListener('click',start);$('reset').addEventListener('click',reset);
-$('apply').addEventListener('click',()=>{if(active||ringing)return;total=readInputs();left=total;persist();paint();$('timerhint').textContent=total?'시간 설정 완료. START를 눌러 시작해.':'1초 이상으로 설정해 줘.'});
+$('apply').addEventListener('click',()=>{if(active||ringing)return;total=readInputs();left=total;persist();paint();$('timerhint').textContent=total?'시간 설정 완료. 시작를 눌러 시작해.':'1초 이상으로 설정해 줘.'});
 $('minus').addEventListener('click',()=>{if(active||ringing)return;total=Math.max(1000,total-10000);left=total;writeInputs(total);paint()});
 $('plus').addEventListener('click',()=>{if(active||ringing)return;total=Math.min(359999000,total+10000);left=total;writeInputs(total);paint()});
 document.querySelectorAll('.quicktime').forEach(b=>b.addEventListener('click',()=>{if(active||ringing)return;total=Number(b.dataset.seconds)*1000;left=total;writeInputs(total);document.querySelectorAll('.quicktime').forEach(x=>x.classList.toggle('active',x===b));$('timerhint').textContent='빠른 시간 설정: '+b.textContent;paint()}));
 $('addminute').addEventListener('click',()=>{if(!active||ringing){toast('타이머 실행 중에 사용할 수 있어.');return}endAt+=60000;total+=60000;left+=60000;persist();paint();toast('남은 시간에 1분을 추가했어.')});
 $('volume').addEventListener('input',()=>{$('volout').textContent=$('volume').value+'%';if(master)master.gain.value=Number($('volume').value)/100});
-$('repeat').addEventListener('input',()=>{$('repout').textContent=$('repeat').value+' TIMES'});
+$('repeat').addEventListener('input',()=>{$('repout').textContent=$('repeat').value+' 회'});
 const AUDIO_DB='neon-alarm-audio-v1';
 function openAudioDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(AUDIO_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function storeAudio(blob,name){localStorage.removeItem(REMOTE_KEY);const db=await openAudioDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({blob,name},'custom');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
@@ -264,10 +383,10 @@ function renderSoundResults(items){
  });
 }
 async function searchAllSources(query,category=null){
- const requestId=++searchRequest,box=$('soundresults'),status=$('searchstatus');activeCategory=category;box.innerHTML='<div class="resultempty">연결된 음원 라이브러리를 검색하고 있어…</div>';status.textContent='SEARCHING · '+(sourceMode==='all'?'ALL SOURCES':sourceMode.toUpperCase());
+ const requestId=++searchRequest,box=$('soundresults'),status=$('searchstatus');activeCategory=category;box.innerHTML='<div class="resultempty">연결된 음원 라이브러리를 검색하고 있어…</div>';status.textContent='SEARCHING · '+(sourceMode==='all'?'전체 소스':sourceMode.toUpperCase());
  const tasks=[];
- if(sourceMode==='all'||sourceMode==='archive')tasks.push({name:'INTERNET ARCHIVE',run:()=>archiveAudioSearch(query,requestId)});
- if(sourceMode==='all'||sourceMode==='commons')tasks.push({name:'WIKIMEDIA COMMONS',run:()=>commonsAudioResults(query,requestId)});
+ if(sourceMode==='all'||sourceMode==='archive')tasks.push({name:'Internet Archive',run:()=>archiveAudioSearch(query,requestId)});
+ if(sourceMode==='all'||sourceMode==='commons')tasks.push({name:'Wikimedia COMMONS',run:()=>commonsAudioResults(query,requestId)});
  const settled=await Promise.allSettled(tasks.map(x=>x.run()));if(requestId!==searchRequest)return;
  let results=[],messages=[];settled.forEach((r,i)=>{if(r.status==='fulfilled'){results.push(...r.value);messages.push(tasks[i].name+': '+r.value.length)}else messages.push(tasks[i].name+': ERROR')});
  if(category&&categoryTerms[category])results=results.filter(x=>categoryTerms[category].test(x.name+' '+x.artist));
@@ -287,11 +406,11 @@ $('custompreview').addEventListener('click',()=>{if(customAudio){playCustomClip(
 $('clearcustom').addEventListener('click',async()=>{if(customAudio){customAudio.pause();customAudio=null}if(customUrl)URL.revokeObjectURL(customUrl);customUrl=null;localStorage.removeItem(REMOTE_KEY);$('audiofile').value='';$('filename').textContent='MP3, WAV, OGG · 이 기기에서 음원 선택';$('selectedname').textContent='선택된 알람음 없음';$('selectedmeta').textContent='검색 결과에서 선택하거나 음원을 업로드해.';$('selectedstate').textContent='NOT SET';$('custompreview').disabled=true;$('clippreview').disabled=true;clipDuration=0;waveDuration=0;wavePeaks=[];$('clipstart').value=0;$('clipend').value=0;$('wavehint').textContent='음원을 선택하면 파형이 여기에 표시돼.';$('waveduration').textContent='--:--';drawWaveform();try{await removeAudio()}catch(e){}toast('사용자 음원을 해제했어.')});
 $('stop').addEventListener('click',stopRing);
 $('snooze').addEventListener('click',()=>{stopRing();total=300000;left=total;writeInputs(total);start();toast('5분 후 다시 알려줄게.')});
-$('notify').addEventListener('click',async()=>{if(!('Notification'in window)){toast('이 브라우저는 알림을 지원하지 않아.');return}const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'✓ NOTIFICATIONS ENABLED':'ENABLE NOTIFICATIONS';toast(p==='granted'?'알림 권한이 활성화됐어.':'알림 권한이 허용되지 않았어.')});
+$('notify').addEventListener('click',async()=>{if(!('Notification'in window)){toast('이 브라우저는 알림을 지원하지 않아.');return}const p=await Notification.requestPermission();$('notify').textContent=p==='granted'?'✓ NOTIFICATIONS ENABLED':'알림 허용';toast(p==='granted'?'알림 권한이 활성화됐어.':'알림 권한이 허용되지 않았어.')});
 function getVault(){try{return JSON.parse(localStorage.getItem(VAULT)||'[]')}catch(e){return[]}}
-function renderVault(){const items=getVault(),sel=$('savedpresets');sel.innerHTML='';if(!items.length){sel.add(new Option('No saved presets',''));return}items.forEach((x,i)=>sel.add(new Option(x.name,String(i))))}
+function renderVault(){const items=getVault(),sel=$('savedpresets');sel.innerHTML='';if(!items.length){sel.add(new Option('저장된 설정 없음',''));return}items.forEach((x,i)=>sel.add(new Option(x.name,String(i))))}
 $('savepreset').addEventListener('click',()=>{const name=$('presetname').value.trim();if(!name){$('presetname').focus();toast('프리셋 이름을 입력해 줘.');return}const items=getVault();items.push({name,total:active?Math.max(1000,endAt-Date.now()):readInputs(),sound:selected,volume:$('volume').value,repeat:$('repeat').value,fade:$('fade').value});try{localStorage.setItem(VAULT,JSON.stringify(items));renderVault();$('savedpresets').value=String(items.length-1);$('presetname').value='';toast('프리셋을 저장했어.')}catch(e){toast('저장 공간이 부족해.')}});
-$('loadpreset').addEventListener('click',()=>{const item=getVault()[Number($('savedpresets').value)];if(!item)return;if(active||ringing){toast('타이머를 정지한 뒤 불러와 줘.');return}total=item.total;left=total;selected=item.sound;$('volume').value=item.volume;$('volout').textContent=item.volume+'%';$('repeat').value=item.repeat;$('repout').textContent=item.repeat+' TIMES';$('fade').value=item.fade;customAudio=null;$('custompreview').disabled=true;$('filename').textContent='Preset sound: '+selected.toUpperCase();writeInputs(total);paint();toast('프리셋을 불러왔어.')});
+$('loadpreset').addEventListener('click',()=>{const item=getVault()[Number($('savedpresets').value)];if(!item)return;if(active||ringing){toast('타이머를 정지한 뒤 불러와 줘.');return}total=item.total;left=total;selected=item.sound;$('volume').value=item.volume;$('volout').textContent=item.volume+'%';$('repeat').value=item.repeat;$('repout').textContent=item.repeat+' 회';$('fade').value=item.fade;customAudio=null;$('custompreview').disabled=true;$('filename').textContent='Preset sound: '+selected.toUpperCase();writeInputs(total);paint();toast('프리셋을 불러왔어.')});
 $('deletepreset').addEventListener('click',()=>{const items=getVault(),i=Number($('savedpresets').value);if(!items.length||!Number.isInteger(i))return;items.splice(i,1);localStorage.setItem(VAULT,JSON.stringify(items));renderVault();toast('프리셋을 삭제했어.')});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installnote').textContent='설치할 준비가 됐어. INSTALL을 눌러 진행해.'});
 async function install(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{$('installnote').textContent='브라우저 메뉴(⋮)에서 “앱 설치” 또는 “홈 화면에 추가”를 선택해 줘.';toast('브라우저 메뉴에서 홈 화면에 추가해 줘.')}}
