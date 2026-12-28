@@ -28,6 +28,12 @@
 .keysetup{margin:10px 0;padding:10px 12px;border:1px solid #2b4059;border-radius:11px;background:#0c1728}.keysetup summary{cursor:pointer;color:#b9c9dd;font-size:10px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}.keysetup summary::-webkit-details-marker{display:none}.keysetup summary span{color:var(--dim);font:9px var(--mono)}.keysetupbody{padding-top:12px}.keysetupbody label{display:block;color:var(--muted);font:9px var(--mono);margin-bottom:5px}.keyrow{display:flex;gap:7px}.keyrow input{min-width:0;flex:1}.keyrow .btn{padding:8px 13px}.keysetupbody p{font-size:9px;color:var(--dim);line-height:1.6;margin:7px 0}.keysetupbody a{font-size:10px;color:var(--cyan)}.resultempty{padding:14px;border:1px dashed #34445f;border-radius:11px;color:var(--muted);font-size:10px;text-align:center}
 .wavewrap{margin:10px 0 2px;padding:10px;border:1px solid #263a53;border-radius:11px;background:#081321}.waveform{display:block;width:100%;height:116px;touch-action:none;cursor:crosshair;border-radius:7px}.wavelegend{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--dim);font:9px var(--mono)}.wavelegend #wavehint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wavelegend #waveduration{color:var(--cyan);white-space:nowrap}
 
+.socialdiscovery{margin:14px 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.socialhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;font-size:11px;letter-spacing:.12em}
+.socialhead span{color:var(--muted)}
+.sociallinks{display:flex;gap:8px;flex-wrap:wrap}
+.sociallinks .btn{font-size:10px;padding:9px 11px}
+.socialdiscovery .searchhint{margin:10px 0 0}
 </style>
 </head>
 <body><main class="shell">
@@ -36,6 +42,15 @@
 <section class="panel discovery wide">
  <div class="panelhead"><span class="sectionname">01 — FIND YOUR ALARM SOUND</span><span class="micro">SEARCH · PREVIEW · SET</span></div>
  <div class="searchbar"><input id="soundquery" type="search" maxlength="80" placeholder="효과음, 게임 사운드, 벨, 알림음 검색"><button class="btn primary" id="soundsearch" type="button">SEARCH ALL</button><a class="btn secondary" id="pixabaysearch" href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener noreferrer">PIXABAY ↗</a></div>
+ <div class="socialdiscovery">
+  <div class="socialhead"><strong>WHAT'S TRENDING</strong><span>YOUTUBE · TIKTOK</span></div>
+  <div class="sociallinks">
+   <a class="btn secondary" href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en" target="_blank" rel="noopener noreferrer">TIKTOK TRENDING SOUNDS ↗</a>
+   <a class="btn secondary" href="https://charts.youtube.com/" target="_blank" rel="noopener noreferrer">YOUTUBE MUSIC & SHORTS CHARTS ↗</a>
+   <a class="btn secondary" href="https://www.youtube.com/audiolibrary" target="_blank" rel="noopener noreferrer">YOUTUBE AUDIO LIBRARY ↗</a>
+  </div>
+  <p class="searchhint">인기 사운드와 차트를 공식 페이지에서 확인할 수 있어. 플랫폼 음원을 앱으로 자동 추출하지는 않으며, 이용 허가가 확인된 파일이나 직접 만든 음원만 업로드해 사용해.</p>
+ </div>
  <div class="sourcebar" id="sourcebar" aria-label="검색 소스"><button class="sourcechip active" data-source="all" type="button">ALL SOURCES</button><button class="sourcechip" data-source="archive" type="button">INTERNET ARCHIVE</button><button class="sourcechip" data-source="commons" type="button">WIKIMEDIA</button></div>
 
  <div class="soundcats" id="soundcats">
