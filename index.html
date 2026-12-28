@@ -36,8 +36,8 @@
 <section class="panel discovery wide">
  <div class="panelhead"><span class="sectionname">01 — FIND YOUR ALARM SOUND</span><span class="micro">SEARCH · PREVIEW · SET</span></div>
  <div class="searchbar"><input id="soundquery" type="search" maxlength="80" placeholder="효과음, 게임 사운드, 벨, 알림음 검색"><button class="btn primary" id="soundsearch" type="button">SEARCH ALL</button><a class="btn secondary" id="pixabaysearch" href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener noreferrer">PIXABAY ↗</a></div>
- <div class="sourcebar" id="sourcebar" aria-label="검색 소스"><button class="sourcechip active" data-source="all" type="button">ALL SOURCES</button><button class="sourcechip" data-source="freesound" type="button">FREESOUND</button><button class="sourcechip" data-source="archive" type="button">INTERNET ARCHIVE</button><button class="sourcechip" data-source="commons" type="button">WIKIMEDIA</button></div>
- <details class="keysetup"><summary>Freesound API 연결 설정 <span>API KEY · LOCAL DEVICE ONLY</span></summary><div class="keysetupbody"><label for="freesoundkey">Freesound API key</label><div class="keyrow"><input id="freesoundkey" type="password" autocomplete="off" placeholder="발급받은 API key 입력"><button class="btn secondary" id="savefreesoundkey" type="button">SAVE</button></div><p>키는 이 브라우저의 로컬 저장소에만 저장돼. 공개 저장소에는 올라가지 않아. 공용 기기에서는 저장하지 않는 걸 권장해.</p><a href="https://freesound.org/apiv2/apply" target="_blank" rel="noopener noreferrer">Freesound API key 발급 ↗</a></div></details>
+ <div class="sourcebar" id="sourcebar" aria-label="검색 소스"><button class="sourcechip active" data-source="all" type="button">ALL SOURCES</button><button class="sourcechip" data-source="archive" type="button">INTERNET ARCHIVE</button><button class="sourcechip" data-source="commons" type="button">WIKIMEDIA</button></div>
+
  <div class="soundcats" id="soundcats">
   <button class="soundcat active" data-category="notify" data-query="notification" type="button">알림음</button>
   <button class="soundcat" data-category="games" data-query="arcade" type="button">게임</button>
@@ -46,7 +46,7 @@
   <button class="soundcat" data-category="siren" data-query="siren" type="button">사이렌</button>
   <button class="soundcat" data-category="bell" data-query="bell" type="button">벨·차임</button>
  </div>
- <p class="searchhint">Freesound와 Internet Archive를 앱 안에서 검색해. Wikimedia Commons도 함께 검색하며, Pixabay는 공식 효과음 검색으로 연결돼. 각 음원의 라이선스와 다운로드 조건은 원본 페이지에서 확인해.</p>
+ <p class="searchhint">Internet Archive와 Wikimedia Commons에서 효과음을 앱 안에서 검색해. Pixabay는 별도 사이트의 효과음 검색으로 연결돼. 각 음원의 라이선스와 다운로드 조건은 원본 페이지에서 확인해.</p>
  <div class="searchstatus" id="searchstatus" aria-live="polite">검색어를 입력하거나 카테고리를 선택해.</div>
  <div class="soundresults" id="soundresults"><div class="resultempty">아직 선택된 사운드가 없어. 먼저 원하는 효과음이나 짧은 사운드를 검색해 봐.</div></div>
  <div class="selectedsound"><div><strong id="selectedname">선택된 알람음 없음</strong><small id="selectedmeta">검색 결과에서 알람음 선택을 누르면 여기에 표시돼.</small></div><span class="state" id="selectedstate">NOT SET</span></div>
@@ -194,22 +194,10 @@ async function commonsAudioSearch(query,requestId){
   return {page,info,meta,haystack:plainTitle+' '+description};
  });
 }
-const SOURCE_KEYS='neon-alarm-source-keys-v1';
 let sourceMode='all';
-function getSourceKeys(){try{return JSON.parse(localStorage.getItem(SOURCE_KEYS)||'{}')}catch(e){return {}}}
-$('savefreesoundkey').addEventListener('click',()=>{const key=$('freesoundkey').value.trim();try{const keys=getSourceKeys();if(key)keys.freesound=key;else delete keys.freesound;localStorage.setItem(SOURCE_KEYS,JSON.stringify(keys));toast(key?'Freesound 연결 키를 이 기기에 저장했어.':'Freesound 키를 삭제했어.')}catch(e){toast('브라우저 저장 공간에 접근할 수 없어.')}});
-$('freesoundkey').value=getSourceKeys().freesound||'';
 function updatePixabayLink(){const q=$('soundquery').value.trim();$('pixabaysearch').href=q?'https://pixabay.com/sound-effects/search/'+encodeURIComponent(q)+'/':'https://pixabay.com/sound-effects/'}
 $('soundquery').addEventListener('input',updatePixabayLink);
 $('sourcebar').querySelectorAll('[data-source]').forEach(b=>b.addEventListener('click',()=>{sourceMode=b.dataset.source;$('sourcebar').querySelectorAll('.sourcechip').forEach(x=>x.classList.toggle('active',x===b));const q=$('soundquery').value.trim();if(q)searchAllSources(q,activeCategory)}));
-async function freesoundAudioSearch(query,requestId){
- const token=getSourceKeys().freesound;if(!token)return [];
- const params=new URLSearchParams({query,fields:'id,name,username,previews,license,url,duration,tags',page_size:'15',token});
- const response=await fetch('https://freesound.org/apiv2/search/?'+params.toString());
- if(!response.ok)throw new Error('Freesound HTTP '+response.status);
- const data=await response.json();if(requestId!==searchRequest)return [];
- return (data.results||[]).filter(x=>x.previews&&(x.previews['preview-hq-mp3']||x.previews['preview-lq-mp3'])).map(x=>({source:'freesound',name:x.name||'Untitled sound',artist:x.username||'Unknown creator',license:x.license||'Check source license',url:x.previews['preview-hq-mp3']||x.previews['preview-lq-mp3'],page:x.url||'https://freesound.org/',duration:Number(x.duration)||0}));
-}
 async function archiveAudioSearch(query,requestId){
  const params=new URLSearchParams({q:'mediatype:audio AND '+query,'fl[]':'identifier,title,creator,licenseurl,mediatype','rows':'8','page':'1','output':'json'});
  const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString());
@@ -248,16 +236,13 @@ function renderSoundResults(items){
 async function searchAllSources(query,category=null){
  const requestId=++searchRequest,box=$('soundresults'),status=$('searchstatus');activeCategory=category;box.innerHTML='<div class="resultempty">연결된 음원 라이브러리를 검색하고 있어…</div>';status.textContent='SEARCHING · '+(sourceMode==='all'?'ALL SOURCES':sourceMode.toUpperCase());
  const tasks=[];
- if(sourceMode==='all'||sourceMode==='freesound'){if(getSourceKeys().freesound)tasks.push({name:'FREESOUND',run:()=>freesoundAudioSearch(query,requestId)});else tasks.push({name:'FREESOUND (API KEY REQUIRED)',run:async()=>[]})}
  if(sourceMode==='all'||sourceMode==='archive')tasks.push({name:'INTERNET ARCHIVE',run:()=>archiveAudioSearch(query,requestId)});
  if(sourceMode==='all'||sourceMode==='commons')tasks.push({name:'WIKIMEDIA COMMONS',run:()=>commonsAudioResults(query,requestId)});
  const settled=await Promise.allSettled(tasks.map(x=>x.run()));if(requestId!==searchRequest)return;
  let results=[],messages=[];settled.forEach((r,i)=>{if(r.status==='fulfilled'){results.push(...r.value);messages.push(tasks[i].name+': '+r.value.length)}else messages.push(tasks[i].name+': ERROR')});
  if(category&&categoryTerms[category]){const matched=results.filter(x=>categoryTerms[category].test(x.name+' '+x.artist));if(matched.length)results=matched}
  const visible=sourceMode==='all'?results:results.filter(x=>x.source===sourceMode);renderSoundResults(visible);
- const missingKey=(sourceMode==='all'||sourceMode==='freesound')&&!getSourceKeys().freesound;
- status.textContent=visible.length+' RESULTS · '+messages.join(' / ')+(missingKey?' · FREESOUND KEY NEEDED':'');
- if(!visible.length&&missingKey)box.insertAdjacentHTML('beforeend','<div class="resultempty">Freesound를 연결하려면 위의 API 연결 설정에서 키를 저장해 줘. Internet Archive와 Wikimedia 검색은 키 없이 이용할 수 있어.</div>');
+ status.textContent=visible.length+' RESULTS · '+messages.join(' / ');
  updatePixabayLink();
 }
 $('soundsearch').addEventListener('click',()=>{const q=$('soundquery').value.trim();if(q){$('soundcats').querySelectorAll('.soundcat').forEach(x=>x.classList.remove('active'));searchAllSources(q,null)}else toast('검색어를 입력해 줘.')});
